@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=1.75cm,y=1.75cm,font=\sffamily\small,>={Stealth[length=5pt]}]
+% (a) side view, late June: the orbit plane is tilted 35 degrees from the perpendicular
+\fill[fg!14!black] (0,-1) rectangle (2.05,1);
+\fill[cool!45!black] (0,0) circle (1);
+\begin{scope}\clip (0,0) circle (1);\fill[cool!18!black] (0,-1.1) rectangle (1.1,1.1);\end{scope}
+\foreach \y in {-1.35,-0.8,-0.27,0.27,0.8,1.35} {\draw[hot,->] (-2.15,\y) -- (-1.45,\y);}
+\node[text=hot] at (-1.8,1.6) {свет Солнца};
+\draw[dim,dash pattern=on 3pt off 2pt] (0,-1.65) -- (0,1.65);
+\draw[mid,line width=0.8pt] (125.1:1.227) -- (-54.9:1.227);
+\draw[hot,line width=2.2pt] ($(125.1:1.227)+(0,-0.05)$) -- ($(125.1:1.227)+(0,0.05)$);
+\draw[hot,line width=2.2pt] ($(-54.9:1.227)+(0,-0.05)$) -- ($(-54.9:1.227)+(0,0.05)$);
+\draw[fg,->] (0,1.5) arc (90:125.1:1.5);
+\node at (-0.52,1.62) {$\psi$};
+\node at (1.58,0.72) {тень};
+\node at (0.42,0.28) {Земля};
+\node[anchor=west] at (0.8,-1.2) {нижняя орбита BELT};
+\node at (0,-2.0) {(а) вид сбоку, июнь};
+% (b) view from the Sun
+\begin{scope}[xshift=7.35cm]
+\fill[cool!45!black] (0,0) circle (1);
+\begin{scope}[rotate=8]
+\path[fill=hot,fill opacity=0.45,even odd rule] (0,0) ellipse (1.048 and 1.381) (0,0) ellipse (1.011 and 1.227);
+\draw[hot,line width=0.8pt] (0,0) ellipse (1.048 and 1.381) (0,0) ellipse (1.011 and 1.227);
+\end{scope}
+\draw[mid,dash pattern=on 3pt off 2pt] (0,0) ellipse (1.204 and 1.227) (0,0) ellipse (1.375 and 1.381);
+\node at (0,0) {Земля};
+\node[anchor=west,text=hot] at (1.25,1.35) {июнь};
+\draw[hot] (1.25,1.32) -- (0.27,1.29);
+\node[anchor=west,text=mid] at (1.45,0.5) {декабрь};
+\node at (0,-2.0) {(б) вид от Солнца};
+\end{scope}
+\end{tikzpicture}%
