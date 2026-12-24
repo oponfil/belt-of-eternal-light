@@ -63,7 +63,8 @@ The layout, power, shading and heat balance come from the [Ponfilenok Belt simul
 
 | Script | What it calculates |
 |--------|--------------------|
-| `geometry.py` | Edges of the belt, Kardashev index |
+| `geometry.py` | Edges of the belt, shortest year of a planet with such a belt, Kardashev index |
+| `attitude.py` | Torque of Earth's gravity on a panel compared with the largest torque of sunlight |
 | `cell_spectrum.py` | Share of sunlight that a cell does not use, Shockley–Queisser limit, narrowest beam, Landauer limit |
 | `steering_loss.py` | Power lost if the light is deflected imperfectly, from an independent layout; takes under a minute |
 | `ground_area.py` | Sunlight on dry land and on the ocean, from NASA POWER data saved in `data/` |

@@ -44,14 +44,21 @@ print("Flash, brightness for the geometric albedo 0.3-0.2")
 for inclination in (90, 60, 45, 30, 15):
     b, days, times = over_longitudes((90 - inclination) * D, FAN)
     print(f"  fan {FAN / D:.1f}, inclination {inclination}: {b:.2f}-{1.5 * b:.2f}, {days:.0f} days, {times:.0f} a year")
-latitudes = np.arange(2.5, 90, 5) * D
-weight = np.cos(latitudes) / np.cos(latitudes).sum()
+# Observers in all directions. A few of them look into the steering beams, so the mean is far above the median.
+latitudes, longitudes = np.arange(-87.5, 90, 5) * D, np.arange(24) * 2 * np.pi / 24
+weight = np.repeat(np.cos(latitudes), 24) / np.cos(latitudes).sum() / 24
+
+
+def median(values):
+    order = np.argsort(values)
+    return values[order][np.searchsorted(np.cumsum(weight[order]), 0.5)]
+
+
 for fan in (FAN, 10 * D, 20 * D):
-    table = np.array([over_longitudes(l, fan) for l in latitudes])
-    order = np.argsort(table[:, 0])
-    median = table[order, 0][np.searchsorted(np.cumsum(weight[order]), 0.5)]
-    days = table[np.searchsorted(np.cumsum(weight), 0.5), 1]
-    print(f"  fan {fan / D:.1f}: median observer {median:.2f}-{1.5 * median:.2f}, {days:.0f} days, mean over observers {(weight * table[:, 0]).sum():.2f}-{1.5 * (weight * table[:, 0]).sum():.2f}")
+    table = np.array([flash(lat, lon, fan, 0.3) for lat in latitudes for lon in longitudes])
+    b = median(table[:, 0])
+    print(f"  fan {fan / D:.1f}: median observer {b:.2f}-{1.5 * b:.2f}, {median(table[:, 1]):.0f} days, mean over observers {weight @ table[:, 0]:.2f}-{1.5 * weight @ table[:, 0]:.2f}")
+    print(f"    more than 10 times brighter than the planet, albedo 0.25: {100 * weight[table[:, 0] * 0.3 / 0.25 > 10].sum():.0f}% of observers")
 print(f"  directions near the pole of the orbit without two separate flashes: {100 * (1 - np.cos(FAN)):.1f}%")
 
 print("Thermal radiation")
