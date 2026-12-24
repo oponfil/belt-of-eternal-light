@@ -8,8 +8,8 @@ A belt of solar panels on dawn–dusk Sun-synchronous orbits of Earth, 1442–24
 
 ## Main results
 
-- **Power.** The belt can intercept about 11 PW of sunlight, K ≈ 1 on the Kardashev scale in Sagan's form. The result hardly depends on the panel size up to tens of kilometres.
-- **Light pressure.** It stretches the orbits of light panels. A panel can hold its orbit without propellant by deflecting sideways up to 30% of the light, the long-wave part that its cells do not convert.
+- **Power.** Between the altitudes where Earth shades the panels and those where the panels shade each other, a belt can intercept about 11 PW of sunlight, K ≈ 1 on the Kardashev scale in Sagan's form. The result hardly depends on the panel size up to tens of kilometres.
+- **Light pressure.** It stretches the orbits of light panels. A panel can hold its orbit without propellant by deflecting sideways up to 30% of the light, the long-wave part that its cells do not convert. A three-year simulation of the motion of all neighbouring orbits finds no mutual shading at 100–500 g/m², with a margin of only a few metres.
 - **Earth.** The same power is hard to reach on the ground: reactors would heat the planet by about 16 °C, and all the deserts together would give about 6 PW. The belt adds to energy produced on Earth, but warms the planet by about 1.5 °C.
 - **Technosignature.** Similar belts around other planets could be found by deflected light, extra thermal radiation and a changed transit.
 
@@ -44,6 +44,7 @@ belt_of_eternal_light_ru.tex   # Russian manuscript (LaTeX source)
 belt_of_eternal_light_ru.pdf   # Compiled Russian PDF
 refs.bib                       # Bibliography
 figures/                       # TikZ figures (*_ru.tex)
+calculations/                  # Python scripts for the estimates outside the simulator
 ```
 
 ## Building the PDF
@@ -58,7 +59,16 @@ The Russian version is typeset in Avenir Next, a macOS system font.
 
 ## Calculations
 
-The layout, power, shading and heat balance come from the [Ponfilenok Belt simulator](https://github.com/oponfil/ponfilenok-belt).
+The layout, power, shading and heat balance come from the [Ponfilenok Belt simulator](https://github.com/oponfil/ponfilenok-belt). The other estimates are in `calculations/` (Python 3 with NumPy and SciPy):
+
+| Script | What it calculates |
+|--------|--------------------|
+| `geometry.py` | Edges of the belt, Kardashev index |
+| `cell_spectrum.py` | Share of sunlight that a cell does not use, Shockley–Queisser limit, narrowest beam, Landauer limit |
+| `steering_loss.py` | Power lost if the light is deflected imperfectly, from an independent layout; takes under a minute |
+| `ground_area.py` | Sunlight on dry land and on the ocean, from NASA POWER data saved in `data/` |
+| `atmosphere.py` | Light lost in the atmosphere; needs `data/core_A.csv` from the simulator repository |
+| `technosignature.py` | Flash of deflected light, thermal curve, transit; uses ray directions from the simulator saved in `data/` |
 
 ## Keywords
 

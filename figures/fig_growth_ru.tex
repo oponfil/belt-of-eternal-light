@@ -3,14 +3,14 @@
 \foreach \x in {2040,2080,2120,2160,2200} {\draw[mid] (\x,1) -- (\x,0.93); \node[anchor=north] at (\x,0.9) {\x};}
 \foreach \y/\l in {1/{10 ГВт},2/{100 ГВт},3/{1 ТВт},4/{10 ТВт},5/{100 ТВт},6/{1 ПВт}} {\draw[mid] (2030,\y) -- (2028.8,\y); \node[anchor=east] at (2028.2,\y) {\l};}
 \node[anchor=north] at (2122,0.42) {год};
-\draw[dim,dash pattern=on 3pt off 2pt] (2030,6.518) -- (2215,6.518);
-\node[anchor=south west] at (2031,6.518) {полный BELT, 3{,}3 ПВт};
-\draw[cool,line width=1.3pt] (2040,1.699) -- (2119.4,6.518);
-\fill[cool] (2119.4,6.518) circle (2pt);
-\draw[hot,line width=1.3pt] (2040,1.699) -- (2156.4,6.518);
-\fill[hot] (2156.4,6.518) circle (2pt);
-\draw[mid,line width=1.3pt] (2040,1.699) -- (2204.0,6.518);
-\fill[mid] (2204.0,6.518) circle (2pt);
+\draw[dim,dash pattern=on 3pt off 2pt] (2030,6.509) -- (2215,6.509);
+\node[anchor=south west] at (2031,6.509) {полный BELT, 3{,}2 ПВт};
+\draw[cool,line width=1.3pt] (2040,1.699) -- (2119.2,6.509);
+\fill[cool] (2119.2,6.509) circle (2pt);
+\draw[hot,line width=1.3pt] (2040,1.699) -- (2156.2,6.509);
+\fill[hot] (2156.2,6.509) circle (2pt);
+\draw[mid,line width=1.3pt] (2040,1.699) -- (2203.7,6.509);
+\fill[mid] (2203.7,6.509) circle (2pt);
 \node[anchor=south east,text=cool] at (2084,4.45) {15\,\% в год};
 \node[text=hot] at (2131,4.93) {10\,\%};
 \node[anchor=north west,text=mid] at (2150,4.65) {7\,\%};
