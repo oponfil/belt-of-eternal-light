@@ -1,4 +1,4 @@
-"""How much power BELT loses if the light is deflected imperfectly (Section 6, table of losses).
+"""How much power a belt of square panels that face the Sun loses if the light is deflected imperfectly. Its theory of the shifts is used by ribbon.py.
 Usage: python steering_loss.py [density in g/m2]        under a minute on 6 cores, step in altitude 4 km
 
 An independent, coarser layout than that of the simulator. First-order theory of a nearly circular orbit under light

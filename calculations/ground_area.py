@@ -57,10 +57,10 @@ power, total = (flux * area)[dry].sum(), area[dry].sum()
 print(f"land with less than 250 mm of rain a year, up to 55 degrees: {total / 1e12:.0f} million km2, {100 * total / 1.49e14:.0f}% of land, {power / total:.0f} W/m2, {power / 1e15:.1f} PW")
 print(f"a panel in orbit receives {1361 / (power / total):.1f} times more")
 flux, area, rows = load(OCEAN, 10)
-need = 10.75e15
+need = 13.36e15
 order = np.argsort(-flux)
 collected = np.cumsum((flux * area)[order])
 n = np.searchsorted(collected, need)
 small = area[order][:n].sum() + (need - collected[n - 1]) / flux[order][n]
 large = need * area.sum() / (flux * area).sum()
-print(f"ocean up to 40 degrees, 10.75 PW: {small / 1e12:.0f} million km2 in the sunniest places, {large / 1e12:.0f} if spread evenly, {100 * small / 3.61e14:.0f}-{100 * large / 3.61e14:.0f}% of the ocean")
+print(f"ocean up to 40 degrees, 13.36 PW: {small / 1e12:.0f} million km2 in the sunniest places, {large / 1e12:.0f} if spread evenly, {100 * small / 3.61e14:.0f}-{100 * large / 3.61e14:.0f}% of the ocean")

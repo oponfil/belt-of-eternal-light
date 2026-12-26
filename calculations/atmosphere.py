@@ -1,13 +1,12 @@
-"""Sunlight that the atmosphere of Earth takes from the belt (Section 9).
-Usage: python atmosphere.py path/to/ponfilenok-belt/data/core_A.csv     altitudes and panels of the 212 circular orbits
+"""Sunlight that the atmosphere of Earth takes from the belt (Section 11).
+Usage: python ribbon.py csv orbits.csv && python atmosphere.py orbits.csv     altitudes and ribbons of the 10 circular orbits
 
-US Standard Atmosphere of 1976, 300 DU of ozone, Rayleigh scattering and refraction, clear sky, panels 1 x 1 km."""
+US Standard Atmosphere of 1976, 300 DU of ozone, Rayleigh scattering and refraction, clear sky, ribbons of 28.4 km x 17 m, each in five parts."""
 import csv
 import sys
 
 import numpy as np
 
-csv.field_size_limit(10**9)
 R, MU, J2 = 6378.137, 398600.4418, 1.08262668e-3
 TURN, TILT, D = 2 * np.pi / (365.2422 * 86400), np.radians(23.4393), np.pi / 180
 SUN_RADIUS = np.radians(0.2666)
@@ -81,13 +80,12 @@ def light(h, LIGHT=LIGHT):
 
 
 with open(sys.argv[1]) as f:
-    data = next(r for r in csv.DictReader(f) if r["shape"] == "square" and r["sqrt_area_km"] == "1")
-altitudes = [float(x) for x in data["altitudes_km_low_to_high"].split("|")]
-panels = np.array([int(x) for x in data["counts_per_orbit"].split("|")])
+    data = sorted((float(r["altitude_km"]), int(r["panels"])) for r in csv.DictReader(f))
+altitudes, panels = [h for h, _ in data], np.array([n for _, n in data])
 field = [light(h) for h in altitudes]
 mean, worst = np.array([1 - f.mean() for f in field]), np.array([1 - f.min() for f in field])
-print(f"BELT: mean loss {100 * (mean * panels).sum() / panels.sum():.4f}%, lowest orbit at {altitudes[0]:.0f} km loses {100 * worst[0]:.0f}% at the worst moment")
-print(f"orbits that always get at least 99% of the light: {(worst <= .01).sum()} of {len(altitudes)}")
-hs = np.linspace(401, 1441, 60)
+print(f"BELT: mean loss {100 * (mean * panels).sum() / panels.sum():.4f}%, lowest part at {altitudes[0]:.0f} km loses {100 * worst[0]:.0f}% at the worst moment")
+print(f"parts of the orbits that always get at least 99% of the light: {(worst <= .01).sum()} of {len(altitudes)}")
+hs = np.linspace(801, 1441, 60)
 loss = lambda t: 100 * np.average([1 - light(h, t).mean() for h in hs], weights=R + hs)
-print(f"band B: the atmosphere takes {loss(LIGHT) - loss(AIRLESS):.2f}% in addition to the {loss(AIRLESS):.1f}% in the shadow of Earth")
+print(f"lower belt: the atmosphere takes {loss(LIGHT) - loss(AIRLESS):.2f}% in addition to the {loss(AIRLESS):.1f}% in the shadow of Earth")

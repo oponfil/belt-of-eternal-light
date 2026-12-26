@@ -1,0 +1,41 @@
+% Data: calculations/ribbon_design.py, ribbon 28.9 km x 17 m, 300 g/m2. Width, gaps and bars are enlarged
+\definecolor{mass}{RGB}{255,120,130}
+\begin{tikzpicture}[x=0.95cm,y=1cm,font=\sffamily\small,>={Stealth[length=5pt]}]
+% (a) one ribbon and the forces
+\begin{scope}
+\fill[cool!22!black] (-0.35,-2.9) rectangle (0.35,2.9);
+\draw[cool,line width=0.9pt] (-0.35,-2.9) rectangle (0.35,2.9);
+\foreach \y in {-2.32,-1.74,...,2.4} {\draw[mid,line width=0.6pt] (-0.35,\y) -- (0.35,\y);}
+\draw[mass,line width=3pt] (-0.42,2.9) -- (0.42,2.9) (-0.42,-2.9) -- (0.42,-2.9);
+\draw[hot,->,line width=1.4pt] (0,3.05) -- (0,3.95);
+\draw[hot,->,line width=1.4pt] (0,-3.05) -- (0,-3.95);
+\node[anchor=west,text=hot] at (0.2,3.6) {тянет от Земли};
+\node[anchor=west,text=hot] at (0.2,-3.6) {тянет к Земле};
+\node[anchor=west,text=mass] at (0.6,2.85) {планка 0,6 т};
+\node[anchor=west,text=mass] at (0.6,-2.85) {планка 0,6 т};
+\node[anchor=west,align=left] at (0.6,1.45) {поперечные рейки\\через 250 м};
+\node[anchor=west,align=left,text=cool] at (0.6,-1.3) {плёнка с фотоэлементами\\и процессорами};
+\node[anchor=west,align=left] at (0.6,0.05) {натяжение в середине\\до 78 Н на метр};
+\draw[mid,<->] (-0.85,-2.9) -- (-0.85,2.9) node[midway,left] {28,9 км};
+\draw[mid,<->] (-0.35,-3.2) -- (-0.05,-3.2) (0.05,-3.2) -- (0.35,-3.2);
+\node[anchor=east] at (-0.4,-3.25) {17 м};
+\node at (1.2,4.6) {(а) лента};
+\end{scope}
+% (b) neighbours on two orbits; the ribbons stay in the plane of the orbit
+\begin{scope}[shift={(9.4,-6.2)}]
+\foreach \r/\a in {6.0/0,8.45/0} {
+\draw[dim,dash pattern=on 3pt off 2pt] (69:\r+0.85) arc (69:111:\r+0.85);
+\foreach \k in {-3,...,3} {
+\begin{scope}[rotate=\k*4.6*7.1/(\r+0.85)]
+\fill[cool!22!black] (-0.24,\r) rectangle (0.24,\r+1.7);
+\draw[cool,line width=0.8pt] (-0.24,\r) rectangle (0.24,\r+1.7);
+\draw[mass,line width=1.8pt] (-0.24,\r) -- (0.24,\r) (-0.24,\r+1.7) -- (0.24,\r+1.7);
+\end{scope}}}
+\draw[fg,->,line width=1pt] (0,5.65) -- (0,4.75);
+\node[anchor=west] at (0.1,5.1) {к центру Земли};
+\node[anchor=west,align=left] at (2.35,9.75) {соседняя\\орбита};
+\node[anchor=west,align=left] at (2.45,6.7) {промежуток\\\bGap~м};
+\draw[mid] (2.42,6.75) -- (1.42,7.0);
+\node at (0.2,10.8) {(б) ленты на двух орбитах};
+\end{scope}
+\end{tikzpicture}%

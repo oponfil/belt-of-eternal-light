@@ -1,4 +1,4 @@
-"""Torque of Earth's gravity on a panel that faces the Sun, against the largest torque of sunlight (Section 12).
+"""Torque of Earth's gravity on a panel that faces the Sun, against the largest torque of sunlight (Appendix A).
 
 The panel is a flat rigid square of uniform density. The mean torque of gravity over one revolution is
 1.5 n^2 (m L^2 / 12) sin(psi) cos(psi), where psi is the angle between sunlight and the normal to the plane of the orbit.
@@ -18,7 +18,7 @@ light = PRESSURE * SIDE**2 / 2 * SIDE / 4
 inertia = DENSITY * SIDE**4 / 12
 
 print(f"largest torque of sunlight: {light:.0f} N m")
-for h in (1442, 2430):
+for h in (1442, 2434):
     a = R + h * 1e3
     i = np.arccos(-2 * np.pi / YEAR / (1.5 * J2 * np.sqrt(MU / a**3) * (R / a) ** 2))
     normal = np.array([np.sin(node) * np.sin(i), -np.cos(node) * np.sin(i), np.cos(i) + 0 * node])

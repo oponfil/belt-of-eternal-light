@@ -1,15 +1,16 @@
 \begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small,>={Stealth[length=5pt]}]
-\fill[cool!45!black] (0.6,-5.4) circle (2.2);
-\node at (0.6,-4.0) {Земля};
-\foreach \y in {-0.95,-0.32,0.32,0.95} {\draw[hot,->] (-4.4,\y) -- (-0.15,\y);}
-\node[text=hot,anchor=south] at (-3.0,1.1) {свет Солнца, 100\,\%};
-\draw[fg,line width=3pt] (0,-1.3) -- (0,1.3);
-\draw[cool,->,line width=1.6pt] (-0.13,0.6) -- (-0.13,3.35);
-\node[text=cool,anchor=east,align=right] at (-0.75,2.75) {отклонённый свет, 30\,\%:\\длинные волны};
-\draw[fg] ($(-0.13,0.6)+(180:0.7)$) arc (180:90:0.7);
-\node at ($(-0.13,0.6)+(135:1.0)$) {$90^\circ$};
-\draw[fg,->,line width=1.6pt] (0,-1.35) -- (0,-2.75);
-\node[anchor=west,align=left] at (0.2,-2.3) {отдача удерживает орбиту};
-\foreach \y in {-0.8,-0.1,0.6} {\draw[red!70!white,->] (0.15,\y) .. controls (0.6,\y+0.18) and (0.8,\y-0.18) .. (1.4,\y);}
-\node[anchor=west,align=left] at (1.6,-0.1) {тепло уходит\\с обеих сторон};
+% Edge-on view: the ribbon lies in the plane of its orbit, which leans by 20 degrees from the perpendicular to sunlight
+\foreach \y in {-1.15,-0.45,0.25,0.95} {\draw[hot,->] (-5.2,\y) -- ({-0.12-0.364*\y},\y);}
+\node[text=hot,anchor=south] at (-4.0,1.05) {свет Солнца, 100\,\%};
+\begin{scope}[rotate=20]
+\draw[dim,dash pattern=on 3pt off 2pt] (0,-3.5) -- (0,3.6);
+\draw[fg,line width=3pt] (0,-1.45) -- (0,1.45);
+\draw[cool,->,line width=1.6pt] (-0.13,0.5) -- (-0.42,3.3);
+\draw[fg,->,line width=1.6pt] (0,-1.5) -- (0,-2.9);
+\end{scope}
+\node[text=cool,anchor=east,align=right] at (-1.75,2.7) {отклонённый свет, 30\,\%:\\длинные волны};
+\node[anchor=east,align=right] at (0.45,-2.4) {отдача удерживает орбиту};
+\node[anchor=west,align=left,text=mid] at (1.3,-3.2) {плоскость орбиты};
+\foreach \y in {-0.7,0,0.7} {\draw[red!70!white,->] ({0.15-0.364*\y},\y) .. controls ({0.6-0.364*\y},\y+0.18) and ({0.8-0.364*\y},\y-0.18) .. ({1.4-0.364*\y},\y);}
+\node[anchor=west,align=left] at (1.8,0) {тепло уходит\\с обеих сторон};
 \end{tikzpicture}%

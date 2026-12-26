@@ -1,9 +1,9 @@
-"""Unused sunlight, the Shockley-Queisser limit in space and the narrowest beam (Sections 6 and 7).
+"""Unused sunlight, the Shockley-Queisser limit in space and the narrowest beam (Sections 6 and 9).
 The Sun is a black body of 5772 K scaled to 1361 W/m2. The cell radiates from both sides."""
 import numpy as np
 
 h, c, k, q, sigma = 6.62607015e-34, 2.99792458e8, 1.380649e-23, 1.602176634e-19, 5.670374e-8
-S, SUN, CELL = 1361.0, 5772.0, 319.5
+S, SUN, CELL = 1361.0, 5772.0, 310.35
 E = np.linspace(0.05, 8, 160001) * q
 dE = E[1] - E[0]
 sun = 2 * np.pi / (h**3 * c**2) * E**3 / np.expm1(E / k / SUN) * S / (sigma * SUN**4)
@@ -41,4 +41,4 @@ fan = np.arcsin(np.sqrt(np.pi * np.sin(rho) ** 2 / rho))
 g = np.linspace(0, fan, 100001)
 w = np.sin(g) * np.cos(g)
 print(f"narrowest beam: 90 to {90 + np.degrees(fan):.1f} degrees from sunlight, mean {90 + np.degrees((g * w).sum() / w.sum()):.1f}")
-print(f"Landauer limit at {CELL:.0f} K for 3.225 PW: {3.225e15 / (k * CELL * np.log(2)):.2g} bits per second")
+print(f"Landauer limit at {CELL:.0f} K for 5.212 PW: {5.212e15 / (k * CELL * np.log(2)):.2g} bits per second")

@@ -1,5 +1,5 @@
 """Edges of the belt on dawn-dusk Sun-synchronous orbits, the shortest year of a planet with such a belt, and the Kardashev
-index (Sections 3, 4 and 11)."""
+index (Sections 3, 5 and 13)."""
 import numpy as np
 from scipy.optimize import brentq, minimize_scalar
 
@@ -20,8 +20,6 @@ def edges(name, R, J2, mu, tilt, rho):
     print(f"{name}\n  lower edge: {lower(1):.1f} km for the whole disk of the Sun, {lower(0):.1f} km for its centre")
     print(f"  the shadow of Earth returns above {again:.1f} km")
     print(f"  largest projected width: at {upper(0):.1f} km for the centre, {upper(1):.1f} km for the edge of the disk")
-    top = R + upper(0)
-    print(f"  semi-minor axis at 2430 km is smaller than the largest one by {top * np.cos(psi(top)) - (R + 2430) * np.cos(psi(R + 2430)):.2f} km")
 
 
 edges("full constants", 6378.137, 1.08262668e-3, 398600.4418, 23.4393, 0.26656)
@@ -48,6 +46,6 @@ for tilt in (0, 10, 23.4393):
     print(f"  an orbit without shadow, axis tilted by {tilt:.1f} degrees: {shortest_year(tilt):.0f} days")
 
 print("Kardashev index K = (log10 P - 6) / 10, P in PW")
-for name, p in (("geometric limit", 11.69), ("100 g/m2", 8.641), ("200 g/m2", 10.233), ("300 g/m2", 10.750), ("500 g/m2", 11.155),
-                ("300 g/m2, electricity only", 3.225), ("9 PW", 9.0)):
+for name, p in (("geometric limit", 14.66), ("100 g/m2", 10.63), ("200 g/m2", 12.66), ("300 g/m2", 13.36), ("500 g/m2", 13.87),
+                ("300 g/m2, electricity only", 4.007), ("9 PW", 9.0)):
     print(f"  {name:28s} {p:7.3f}  K = {(np.log10(p * 1e15) - 6) / 10:.4f}")
